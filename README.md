@@ -13,6 +13,19 @@
 - Supports Lanczos Hessian-vector-product diagnostics and Ritz-mode perturbation.
 - Current best high-charge result: a Q12 finalish low-energy candidate at `N=96, L=12`.
 
+## Charge-series snapshot
+
+The project currently contains a staged numerical chain rather than only a single Q12 endpoint. The lower-charge runs are useful as calibration points for the Q12 experiment.
+
+| Sector | Status | Representative result | Notes |
+|---|---|---:|---|
+| Q=1 | Stabilized calibration | `E≈434.415`, `Q_fft≈-0.895575` | N=80,L=10 unconstrained long run; N=96,L=12 also cross-checked. |
+| Q=2 | Stabilized calibration | `E≈560.940`, `Q_fft≈-1.875251` | N=96,L=12, `p=1,q=2,scale=3.0`; short unconstrained stability check passed. |
+| Q=3 | Initial-charge calibration / planned relaxation chain | best N=64 scan point: `scale=5.0`, `Q_fft≈-2.724515`, `E≈1271.76` | Q=3 section documents the N=64 scale scan and the recommended N=96,L=12 GPU relaxation commands. |
+| Q=12 | Finalish high-charge candidate | `E=2332.88818359`, `Q_fft=-11.07084962` | N=96,L=12, `p=3,q=4,scale=6.0`; final low-energy candidate with reference Hessian diagnostic. |
+
+Important interpretation note: the Q=3 entry is not claimed as a fully relaxed final Q=3 minimum. It is a documented calibration stage showing how the charge-3 sector is approached and how the N=96 GPU relaxation chain should be launched.
+
 ## Current best Q12 finalish result
 
 The current best Q12 candidate was obtained by repeated constrained relaxation, Hessian-guided perturbation, and long-hold smoothing.
@@ -82,7 +95,7 @@ src/hopf_skyrme_gpu.py      GPU/CuPy implementation
 src/hopf_skyrme_torch.py    PyTorch CPU/CUDA implementation
 src/hopf_hessian_torch.py   Hessian/Lanczos diagnostic tool
 src/perturb_nfield.py       Apply saved Ritz-mode perturbations
-notes/                      research notes and draft theory text
+metadata.json               dataset metadata for Zenodo-style archival
 requirements.txt            Python dependencies
 LICENSE                     MIT license
 ```

@@ -59,6 +59,18 @@ outputs/hessian_Q12_finalish_qpen8000_target110708_iters40_seed1234
 
 The last Hessian line scan at `E≈2334.45, Q≈-11.07084` still showed residual negative Ritz values, but the strongest scanned objective decrease was only about `1.8e-2` for `eps=0.05`. Therefore this configuration should be interpreted as a high-value finalish numerical candidate, not as a rigorously Hessian-positive local minimizer.
 
+## Scope boundary: Q12 is not a 12-ratio frequency claim
+
+The Q12 result in this repository refers to a static Hopf-charge sector: the nominal Hopf charge is `Q=p*q=12` for the `p=3,q=4` ansatz. It should not be confused with any separate “12-ratio” dynamical frequency fingerprint.
+
+This repository currently does not claim that a frequency ratio `ω/ω0≈12` has been observed, revived, or validated. The existing Hessian/Lanczos diagnostics are static curvature probes of the energy functional. They are not physical frequency calculations unless a dynamical kinetic metric `K` and a background frequency `ω0` are defined, leading to a generalized mode equation such as:
+
+```text
+H u = ω² K u
+```
+
+At the current stage, the Q12 field is best understood as a possible future platform for dynamical spectral tests, not as evidence for a 12-ratio frequency law.
+
 ## Quick start
 
 Install the basic Python dependencies:
@@ -463,14 +475,14 @@ python src/hopf_hessian_torch.py --field outputs/q1_torch_N80_L10_s18_qpen0_long
 python src/hopf_hessian_torch.py --field outputs/q1_torch_N80_L10_s18_qpen0_long/nfield_q1_torch.npy --length 10 --iters 80 --seed 1234 --device cuda --hvp-mode normalized-pullback --out outputs/hessian_Q1_N80_L10_pullback_iters80_seed1234
 ```
 
-12 判决暂定读法：
+低谱诊断当前读法：
 
 ```text
-1. 先看最低 20~40 个 Ritz 值是否有清晰低谱团簇；
-2. 不能把负模/伪零模直接算作 12；
-3. 后续需要剔除平移、旋转、尺度伪模；
-4. 如果低谱没有 12 个稳定非平凡内部模，12 候选降级或删除；
-5. 如果有 12 个左右稳定低模，再做跨 seed、跨 Q、跨网格复核。
+1. 当前 Hessian/Lanczos 工具测量的是静态能量曲率方向，不是物理频率；
+2. 负模和近零几何模不能被解释为任何频率倍率的证据；
+3. 平移、旋转、尺度类和盒子敏感模式需要在物理解释前被识别和剔除；
+4. 真正的动力学频率检验需要显式 kinetic metric K、背景频率 ω0，以及跨 seed、电荷扇区、网格和盒子尺寸的稳定性检查；
+5. 当前 Q12 结果只是静态高荷候选态；它不复活、不验证 12 倍率频率指纹。
 ```
 
 ### 后续阶段，暂不做
@@ -501,8 +513,7 @@ Q_H=1 初值 → 能量计算 → 粗 Hopf 荷计算 → CPU 弛豫链路 → �
 当前版本在完成 Q=1,2,3 能量序列之前不做：
 
 ```text
-matrix-free Hessian
-12 尺度检验
+动力学频率谱检验
 电子/质量谱对照
 ```
 
